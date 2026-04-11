@@ -1,0 +1,19 @@
+{
+  "name": "@limitkit/oxlint-config",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./base": "./base.js",
+    "./next-js": "./next.js",
+    "./react": "./react.js"
+  },
+  "devDependencies": {
+    "globals": "^16.5.0",
+    "oxlint": "^1.59.0",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "oxlint": "^1.59.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "limitkitjs",
+  "version": "0.0.0",
+  "description": "TS-first limits orchestration framework",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsdown --config tsdown.config.ts",
+    "typecheck": "tsc --build",
+    "db:generate": "drizzle-kit generate --config src/database/drizzle.config.ts"
+  },
+  "dependencies": {
+    "better-call": "^2.0.3",
+    "drizzle-orm": "^0.45.2",
+    "typescript": "^5.9.2",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@limitkit/typescript-config": "*",
+    "@types/pg": "^8.18.0",
+    "drizzle-kit": "^0.31.5",
+    "tsdown": "^0.21.1"
+  }
+}

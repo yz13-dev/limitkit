@@ -5,10 +5,16 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types"
   },
+  "resolutions": {
+    "oxlint": "^1.59.0",
+    "typescript": "5.9.2"
+  },
   "devDependencies": {
+    "oxlint": "^0.15.0",
     "prettier": "^3.7.4",
     "turbo": "^2.9.5",
     "typescript": "5.9.2"

@@ -1,159 +1,166 @@
-# Turborepo starter
+# LimitKit Monorepo
 
-This Turborepo starter is maintained by the Turborepo core team.
+Этот монорепозиторий использует Turborepo для управления пакетами и приложениями.
 
-## Using this example
+## Структура проекта
 
-Run the following command:
+### Приложения и пакеты
 
-```sh
-npx create-turbo@latest
+- `apps/demo`: демонстрационное [Next.js](https://nextjs.org/) приложение
+- `packages/limitkit`: основная библиотека компонентов React
+- `packages/oxlint-config`: конфигурации для линтинга (oxlint и ESLint для обратной совместимости)
+- `packages/typescript-config`: общие конфигурации `tsconfig.json`
+
+Каждый пакет и приложение на 100% использует [TypeScript](https://www.typescriptlang.org/).
+
+### Инструменты
+
+В этом монорепозитории уже настроены следующие инструменты:
+
+- [TypeScript](https://www.typescriptlang.org/) для статической типизации
+- [Oxlint](https://oxc.rs/) для быстрой проверки кода (основной линтер)
+- [ESLint](https://eslint.org/) для обратной совместимости
+- [Prettier](https://prettier.io) для форматирования кода
+- [Turborepo](https://turbo.build/) для управления задачами
+
+## Начало работы
+
+### Установка зависимостей
+
+```bash
+bun install
 ```
 
-## What's inside?
+### Разработка
 
-This Turborepo includes the following packages/apps:
+Запуск всех приложений в режиме разработки:
 
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+```bash
+bun run dev
 ```
 
-Without global `turbo`, use your package manager:
+Запуск конкретного приложения:
 
-```sh
-cd my-turborepo
-npx turbo build
-bun dlx turbo build
-bun exec turbo build
+```bash
+bun run dev --filter=demo
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+### Сборка
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+Сборка всех пакетов и приложений:
 
-```sh
-turbo build --filter=docs
+```bash
+bun run build
 ```
 
-Without global `turbo`:
+Сборка конкретного пакета:
 
-```sh
-npx turbo build --filter=docs
-bun exec turbo build --filter=docs
-bun exec turbo build --filter=docs
+```bash
+bun run build --filter=demo
 ```
 
-### Develop
+### Проверка кода
 
-To develop all apps and packages, run the following command:
+Запуск линтинга (используется oxlint):
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
+```bash
+bun run lint
 ```
 
-Without global `turbo`, use your package manager:
+Запуск линтинга с автоисправлением:
 
-```sh
-cd my-turborepo
-npx turbo dev
-bun exec turbo dev
-bun exec turbo dev
+```bash
+bun run lint:fix
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+Проверка типов TypeScript:
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
+```bash
+bun run check-types
 ```
 
-Without global `turbo`:
+Форматирование кода с помощью Prettier:
 
-```sh
-npx turbo dev --filter=web
-bun exec turbo dev --filter=web
-bun exec turbo dev --filter=web
+```bash
+bun run format
 ```
 
-### Remote Caching
+## Конфигурация линтинга
+
+Проект использует `@limitkit/oxlint-config` для конфигурации линтинга. Oxlint - это быстрый линтер на Rust, который работает в 50-100 раз быстрее ESLint.
+
+### Использование oxlint
+
+1. Добавьте зависимость в ваш проект:
+
+```json
+{
+  "devDependencies": {
+    "@limitkit/oxlint-config": "*",
+    "oxlint": "^0.15.0"
+  }
+}
+```
+
+2. Создайте файл конфигурации `oxlint.config.js`:
+
+```javascript
+import { config } from "@limitkit/oxlint-config/oxlint-next";
+
+export default config;
+```
+
+3. Добавьте скрипты в `package.json`:
+
+```json
+{
+  "scripts": {
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
+  }
+}
+```
+
+### Доступные конфигурации
+
+- `@limitkit/oxlint-config/oxlint-base` - базовая конфигурация
+- `@limitkit/oxlint-config/oxlint-next` - для Next.js проектов
+- `@limitkit/oxlint-config/oxlint-react` - для React проектов
+
+Для обратной совместимости также доступны ESLint конфигурации:
+
+- `@limitkit/oxlint-config/base` - базовая ESLint конфигурация
+- `@limitkit/oxlint-config/next-js` - для Next.js проектов
+- `@limitkit/oxlint-config/react-internal` - для React проектов
+
+## Удаленное кэширование
 
 > [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+> Vercel Remote Cache бесплатен для всех планов. Начните работу на [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+Turborepo может использовать [удаленное кэширование](https://turborepo.dev/docs/core-concepts/remote-caching) для обмена артефактами кэша между машинами, что позволяет делиться кэшем сборок с вашей командой и CI/CD пайплайнами.
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+По умолчанию Turborepo кэширует локально. Чтобы включить удаленное кэширование, вам понадобится аккаунт Vercel.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+### Аутентификация
 
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
+```bash
 npx turbo login
-bun exec turbo login
-bun exec turbo login
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+### Привязка проекта
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
+```bash
 npx turbo link
-bun exec turbo link
-bun exec turbo link
 ```
 
-## Useful Links
+## Полезные ссылки
 
-Learn more about the power of Turborepo:
+Узнайте больше о возможностях Turborepo:
 
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+- [Задачи](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
+- [Кэширование](https://turborepo.dev/docs/crafting-your-repository/caching)
+- [Удаленное кэширование](https://turborepo.dev/docs/core-concepts/remote-caching)
+- [Фильтрация](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
+- [Опции конфигурации](https://turborepo.dev/docs/reference/configuration)
+- [Использование CLI](https://turborepo.dev/docs/reference/command-line-reference)
