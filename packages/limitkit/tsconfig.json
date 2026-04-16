@@ -1,9 +1,32 @@
 {
   "extends": "@limitkit/typescript-config/base.json",
   "compilerOptions": {
-    "rootDir": "src"
+    "strict": true,
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "incremental": true,
+    "noErrorTruncation": true,
+    "composite": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "types": [
+      "node"
+    ],
+    "rootDir": "src",
+    "outDir": "${configDir}/node_modules/.cache/ts/out",
+    "tsBuildInfoFile": "${configDir}/node_modules/.cache/ts/tsbuildinfo",
   },
   "include": [
     "src"
+  ],
+  "exclude": [
+    "**/dist/**",
+    "**/node_modules/**"
   ]
 }

@@ -8,6 +8,22 @@
     "typecheck": "tsc --build",
     "db:generate": "drizzle-kit generate --config src/database/drizzle.config.ts"
   },
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts"
+  },
   "dependencies": {
     "better-call": "^2.0.3",
     "drizzle-orm": "^0.45.2",
